@@ -1,0 +1,23 @@
+[project]
+name = "burn-classifier"
+version = "0.1.0"
+description = "Skin burn detection and classification using YOLOv8"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "kagglehub>=1.0.0",
+    "litestar>=2.21.1",
+    "pillow>=12.1.1",
+    "python-multipart>=0.0.22",
+    "ultralytics>=8.4.23",
+    "uvicorn>=0.42.0",
+]
+
+[project.scripts]
+prepare-dataset = "burn_classifier.prepare_dataset:main"
+train = "burn_classifier.train:main"
+serve = "burn_classifier.api:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
